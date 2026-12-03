@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRS - Alert Detail</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/css/soc-theme.css" rel="stylesheet" />
+</head>
+<body class="p-4">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div class="d-flex align-items-center gap-2">
+        <img src="/assets/airs-logo.svg" width="32" height="32" alt="AIRS" />
+        <h4 class="mb-0">Alert Investigation Detail</h4>
+      </div>
+      <a href="/index.html" class="btn btn-sm btn-outline-info"><i class="bi bi-arrow-left me-1"></i>Back to Dashboard</a>
+    </div>
+    <div id="alertDetailContent" class="soc-card">
+      <div class="text-secondary">Loading alert record...</div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (!AIRS_API.getToken()) {
+        window.location.href = "/login.html";
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const target = document.getElementById("alertDetailContent");
+      if (!id) {
+        target.innerHTML = '<div class="alert alert-warning mb-0">Missing alert id query parameter.</div>';
+        return;
+      }
+      try {
+        const data = await AIRS_API.request(`/api/alerts/${encodeURIComponent(id)}`);
+        const a = data.alert;
+        target.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="code-mono mb-0">${AIRS_API.escapeHtml(a.alert_code)}</h5>
+            ${AIRS_API.severityBadge(a.severity)}
+          </div>
+          <div class="row g-3 small mb-3">
+            <div class="col-md-4"><strong>Type:</strong> ${AIRS_API.escapeHtml(a.alert_type)}</div>
+            <div class="col-md-4"><strong>Source IP:</strong> <span class="code-mono">${AIRS_API.escapeHtml(a.source_ip)}</span></div>
+            <div class="col-md-4"><strong>Target Host:</strong> <span class="code-mono">${AIRS_API.escapeHtml(a.target_host || "—")}</span></div>
+            <div class="col-md-4"><strong>Source:</strong> ${AIRS_API.escapeHtml(a.source)}</div>
+            <div class="col-md-4"><strong>Status:</strong> ${AIRS_API.escapeHtml(a.status)}</div>
+            <div class="col-md-4"><strong>Scores (Rule/Threat/Combined):</strong> ${a.rule_score} / ${a.threat_score} / ${a.combined_score}</div>
+          </div>
+          <h6>Description</h6>
+          <p class="p-3 rounded bg-dark border border-secondary-subtle">${AIRS_API.escapeHtml(a.description)}</p>
+          <h6>Decision Engine Summary</h6>
+          <p class="p-3 rounded bg-dark border border-secondary-subtle small">${AIRS_API.escapeHtml(a.decision_summary || "N/A")}</p>
+          ${a.ai_triage ? `
+            <h6>AI Triage <span class="badge bg-secondary">${AIRS_API.escapeHtml(a.ai_triage.status || "unknown")}</span></h6>
+            <div class="p-3 mb-3 rounded bg-dark border border-secondary-subtle small">
+              <strong>Suggested playbook:</strong> ${AIRS_API.escapeHtml(a.ai_triage.suggested_playbook || "—")}
+              · <strong>Confidence:</strong> ${Math.round((Number(a.ai_triage.confidence) || 0) * 100)}%
+              <div class="mt-1">${AIRS_API.escapeHtml(a.ai_triage.summary || "")}</div>
+              ${a.ai_triage.rationale ? `<div class="text-secondary mt-1">${AIRS_API.escapeHtml(a.ai_triage.rationale)}</div>` : ""}
+              <div class="text-secondary mt-1">Advisory only. AIRS rules remain authoritative and AI suggestions do not run actions.</div>
+            </div>
+          ` : ""}
+          <h6>Threat Intelligence</h6>
+          ${
+            data.threat_intelligence.length
+              ? data.threat_intelligence.map(t => `<div class="p-2 mb-2 rounded bg-dark border border-secondary-subtle small"><strong>${AIRS_API.escapeHtml(t.provider)}</strong>: ${AIRS_API.escapeHtml(t.threat_summary)}</div>`).join("")
+              : '<div class="text-secondary small">No threat intelligence records.</div>'
+          }
+        `;
+      } catch (err) {
+        target.innerHTML = `<div class="alert alert-danger mb-0">${AIRS_API.escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+/* AIRS - Dark Cybersecurity SOC Theme */
+
+:root {
+  --airs-bg: #050a14;
+  --airs-surface: #0b1324;
+  --airs-surface-2: #111c33;
+  --airs-border: rgba(56, 139, 253, 0.18);
+  --airs-text: #e2e8f0;
+  --airs-muted: #8b9cb6;
+  --airs-accent: #2f81f7;
+  --airs-cyan: #38bdf8;
+  --airs-critical: #ef4444;
+  --airs-high: #f97316;
+  --airs-medium: #eab308;
+  --airs-low: #22c55e;
+  --airs-sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--airs-bg);
+  color: var(--airs-text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.airs-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.airs-sidebar {
+  width: var(--airs-sidebar-width);
+  background: linear-gradient(180deg, #080f1e 0%, #050a14 100%);
+  border-right: 1px solid var(--airs-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  transition: transform 0.25s ease;
+}
+
+.airs-brand {
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid var(--airs-border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.airs-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(47, 129, 247, 0.35);
+}
+
+.airs-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 0.65rem;
+}
+
+.airs-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem 0.9rem;
+  margin-bottom: 0.2rem;
+  border-radius: 8px;
+  color: var(--airs-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.airs-nav-link:hover {
+  background-color: rgba(47, 129, 247, 0.1);
+  color: var(--airs-text);
+}
+
+.airs-nav-link.active {
+  background: linear-gradient(90deg, rgba(47, 129, 247, 0.22), rgba(56, 189, 248, 0.08));
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.airs-nav-link.text-danger-nav {
+  color: #fca5a5;
+}
+
+.airs-nav-link.text-danger-nav:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #fecaca;
+}
+
+/* Main Content */
+.airs-main {
+  margin-left: var(--airs-sidebar-width);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.airs-topbar {
+  background-color: rgba(11, 19, 36, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--airs-border);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.airs-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* Cards & Panels */
+.soc-card {
+  background-color: var(--airs-surface);
+  border: 1px solid var(--airs-border);
+  border-radius: 12px;
+  padding: 1.15rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.kpi-card {
+  background: linear-gradient(145deg, var(--airs-surface), var(--airs-surface-2));
+  border: 1px solid var(--airs-border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--airs-muted);
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+/* Severity & Status Badges */
+.badge-severity-Critical {
+  background-color: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+.badge-severity-High {
+  background-color: rgba(249, 115, 22, 0.18);
+  color: #fdba74;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+}
+
+.badge-severity-Medium {
+  background-color: rgba(234, 179, 8, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(234, 179, 8, 0.45);
+}
+
+.badge-severity-Low,
+.badge-success-soft {
+  background-color: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.badge-info-soft {
+  background-color: rgba(47, 129, 247, 0.18);
+  color: #93c5fd;
+  border: 1px solid rgba(47, 129, 247, 0.4);
+}
+
+.badge-demo {
+  background-color: rgba(168, 85, 247, 0.18);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  font-size: 0.7rem;
+}
+
+/* Tables */
+.table-soc {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--airs-text);
+  --bs-table-border-color: rgba(56, 139, 253, 0.14);
+  --bs-table-hover-bg: rgba(47, 129, 247, 0.08);
+  font-size: 0.875rem;
+}
+
+.table-soc thead th {
+  color: var(--airs-muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--airs-border);
+  white-space: nowrap;
+}
+
+/* Form Controls */
+.form-control-soc,
+.form-select-soc {
+  background-color: #081020 !important;
+  color: var(--airs-text) !important;
+  border: 1px solid var(--airs-border) !important;
+}
+
+.form-control-soc:focus,
+.form-select-soc:focus {
+  border-color: var(--airs-accent) !important;
+  box-shadow: 0 0 0 0.2rem rgba(47, 129, 247, 0.22) !important;
+}
+
+.modal-content-soc {
+  background-color: var(--airs-surface);
+  color: var(--airs-text);
+  border: 1px solid var(--airs-border);
+}
+
+/* Login Page */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top right, rgba(47, 129, 247, 0.16), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.12), transparent 45%),
+              var(--airs-bg);
+  padding: 1.5rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--airs-surface);
+  border: 1px solid var(--airs-border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.chart-container {
+  position: relative;
+  height: 260px;
+}
+
+.code-mono {
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 0.84rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--airs-muted);
+}
+
+@media (max-width: 991.98px) {
+  .airs-sidebar {
+    transform: translateX(-100%);
+  }
+  .airs-sidebar.open {
+    transform: translateX(0);
+  }
+  .airs-main {
+    margin-left: 0;
+  }
+}

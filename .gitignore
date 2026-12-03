@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Environment & Secrets
+backend/.env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Database & Local State
+*.db
+*.sqlite
+*.sqlite3
+backend/migrations/versions/*.pyc
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
